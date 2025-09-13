@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NokosKu - Jual Beli Nomor WhatsApp</title>
+    <style>
+        /* Reset CSS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f8fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 28px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        nav ul li a:hover {
+            color: #e1e1e1;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23128C7E" fill-opacity="0.1"/><path d="M25,25 L75,75 M75,25 L25,75" stroke="%2325D366" stroke-width="2" stroke-opacity="0.1"/></svg>');
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #128C7E;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: #555;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #25D366;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: #128C7E;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Products Section */
+        .products {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: #128C7E;
+            font-size: 2rem;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .product-img {
+            height: 180px;
+            background-color: #e6f7f4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #128C7E;
+            font-size: 50px;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .product-price {
+            font-size: 1.4rem;
+            color: #25D366;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .product-features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        
+        .product-features li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .product-features li:before {
+            content: "✓";
+            color: #25D366;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        /* How It Works */
+        .how-it-works {
+            background-color: #e6f7f4;
+            padding: 80px 0;
+        }
+        
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .step {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 0;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #555;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #e6f7f4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #128C7E;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        
+        /* FAQ Section */
+        .faq {
+            background-color: #e6f7f4;
+            padding: 80px 0;
+        }
+        
+        .faq-item {
+            margin-bottom: 20px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .faq-question {
+            padding: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-answer {
+            padding: 0 20px 20px;
+            color: #555;
+        }
+        
+        /* Footer */
+        footer {
+            background: #128C7E;
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #e1e1e1;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #e1e1e1;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span>📱</span> NokosKu
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Beranda</a></li>
+                        <li><a href="#products">Layanan</a></li>
+                        <li><a href="#how-it-works">Cara Kerja</a></li>
+                        <li><a href="#testimonials">Testimoni</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Beli Nomor WhatsApp (Nokos) dengan Mudah</h1>
+            <p>Dapatkan nomor WhatsApp siap pakai untuk berbagai keperluan Anda. Proses cepat, aman, dan terpercaya.</p>
+            <a href="#products" class="btn">Lihat Layanan</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="container">
+            <h2 class="section-title">Paket Layanan Kami</h2>
+            <div class="product-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-img">🇮🇩</div>
+                    <div class="product-info">
+                        <h3 class="product-title">Nokos Indonesia</h3>
+                        <div class="product-price">Rp 15.000</div>
+                        <ul class="product-features">
+                            <li>Nomor Indonesia +62</li>
+                            <li>Sudah terverifikasi WhatsApp</li>
+                            <li>Masa aktif 30 hari</li>
+                            <li>Bisa terima OTP</li>
+                        </ul>
+                        <a href="#" class="btn">Beli Sekarang</a>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-img">🇺🇸</div>
+                    <div class="product-info">
+                        <h3 class="product-title">Nokos USA</h3>
+                        <div class="product-price">Rp 25.000</div>
+                        <ul class="product-features">
+                            <li>Nomor Amerika +1</li>
+                            <li>Sudah terverifikasi WhatsApp</li>
+                            <li>Masa aktif 30 hari</li>
+                            <li>Bisa terima OTP</li>
+                        </ul>
+                        <a href="#" class="btn">Beli Sekarang</a>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-img">🇬🇧</div>
+                    <div class="product-info">
+                        <h3 class="product-title">Nokos UK</h3>
+                        <div class="product-price">Rp 22.000</div>
+                        <ul class="product-features">
+                            <li>Nomor Inggris +44</li>
+                            <li>Sudah terverifikasi WhatsApp</li>
+                            <li>Masa aktif 30 hari</li>
+                            <li>Bisa terima OTP</li>
+                        </ul>
+                        <a href="#" class="btn">Beli Sekarang</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <h2 class="section-title">Cara Memesan</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Pilih Paket</h3>
+                    <p>Pilih paket nokos yang sesuai dengan kebutuhan Anda</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Lakukan Pembayaran</h3>
+                    <p>Lakukan pembayaran melalui transfer bank atau e-wallet</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Terima Nomor</h3>
+                    <p>Nomor akan dikirimkan melalui WhatsApp/Email dalam 5-15 menit</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Siap Digunakan</h3>
+                    <p>Nomor siap digunakan untuk WhatsApp dan menerima OTP</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <h2 class="section-title">Apa Kata Pelanggan Kami?</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial">
+                    <p class="testimonial-text">"Prosesnya sangat cepat, belum sampai 10 menit nomor sudah saya terima. Terima kasih NokosKu!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">RD</div>
+                        <div>
+                            <h4>Rudi Dofir</h4>
+                            <p>Freelancer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">"Nomornya benar-benar bekerja dengan baik, bisa untuk verifikasi WhatsApp dan berbagai aplikasi lainnya."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SA</div>
+                        <div>
+                            <h4>Sinta Aulia</h4>
+                            <p>Online Seller</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">"Pelayanannya memuaskan, respon admin cepat dan membantu. Recommended banget!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AP</div>
+                        <div>
+                            <h4>Ahmad Putra</h4>
+                            <p>Mahasiswa</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <h2 class="section-title">Pertanyaan Umum</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Apa itu Nokos? <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Nokos adalah singkatan dari Nomor Kosong, yaitu nomor telepon yang tidak terdaftar atau baru yang dapat digunakan untuk mendaftar aplikasi seperti WhatsApp dan layanan lainnya.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Bagaimana cara pembeliannya? <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Anda dapat memilih paket yang diinginkan, melakukan pembayaran, dan nomor akan dikirimkan kepada Anda melalui WhatsApp atau email dalam waktu 5-15 menit.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Apakah nomor bisa untuk verifikasi OTP? <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Ya, nomor yang kami sediakan dapat digunakan untuk verifikasi OTP dari berbagai aplikasi dan layanan.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Berapa lama nomor aktif? <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Masa aktif nomor adalah 30 hari sejak pembelian. Anda dapat memperpanjang masa aktif dengan membayar biaya perpanjangan.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>NokosKu</h3>
+                    <p>Layanan penyedia nomor WhatsApp siap pakai untuk berbagai keperluan Anda.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Layanan</h3>
+                    <ul>
+                        <li><a href="#">Nokos Indonesia</a></li>
+                        <li><a href="#">Nokos USA</a></li>
+                        <li><a href="#">Nokos UK</a></li>
+                        <li><a href="#">Nokos Lainnya</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Kontak Kami</h3>
+                    <ul>
+                        <li>WhatsApp: +62 812-3456-7890</li>
+                        <li>Email: admin@nokosku.com</li>
+                        <li>Telegram: @nokosku</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 NokosKu - Jual Beli Nomor WhatsApp. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple FAQ toggle functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const isOpen = answer.style.display === 'block';
+                
+                answer.style.display = isOpen ? 'none' : 'block';
+                question.querySelector('span').textContent = isOpen ? '+' : '-';
+            });
+        });
+    </script>
+</body>
+</html>
